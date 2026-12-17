@@ -15,10 +15,15 @@ export default function AirplaneGridCanvas() {
     let rafId;
     let scrollY = window.scrollY;
     let frame = 0;
+    let isMobileView = window.innerWidth <= 768;
+    let enableGlow = !isMobileView;
+    let lastDrawTime = 0;
 
     const handleResize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      isMobileView = window.innerWidth <= 768;
+      enableGlow = !isMobileView;
     };
 
     window.addEventListener('resize', handleResize);
@@ -36,6 +41,9 @@ export default function AirplaneGridCanvas() {
       mouseRef.current.y = e.clientY - window.innerHeight / 2;
 
       if (reducedMotion) return;
+      if (trailRef.current.length > 40) {
+        trailRef.current.splice(0, trailRef.current.length - 40);
+      }
       for (let i = 0; i < 2; i += 1) {
         trailRef.current.push({
           x: e.clientX + (Math.random() - 0.5) * 8,
@@ -92,12 +100,13 @@ export default function AirplaneGridCanvas() {
       const startIndex = Math.floor(Math.random() * nodes.length);
       const startNode = nodes[startIndex];
       const candidates = [];
-      nodes.forEach((other, idx) => {
-        if (idx === startIndex) return;
+      for (let idx = 0; idx < nodes.length; idx += 1) {
+        if (idx === startIndex) continue;
+        const other = nodes[idx];
         const dx = other.x - startNode.x;
         const dy = other.y - startNode.y;
-        if (Math.sqrt(dx * dx + dy * dy) < 200) candidates.push(other);
-      });
+        if (dx * dx + dy * dy < 40000) candidates.push(other);
+      }
       if (candidates.length === 0) return;
       const endNode = candidates[Math.floor(Math.random() * candidates.length)];
       pulses.push({
@@ -105,52 +114,70 @@ export default function AirplaneGridCanvas() {
         endNode,
         progress: 0,
         speed: 0.02 + Math.random() * 0.025,
+        isAmber: startNode.isAmber,
         color: startNode.isAmber ? 'rgba(245, 158, 11, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+        glowColor: startNode.isAmber ? 'rgba(245, 158, 11, 0.22)' : 'rgba(255, 255, 255, 0.2)',
       });
     };
 
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      frame += 1;
-      if (Math.random() < 0.018) spawnPulse();
+    const draw = (now = performance.now()) => {
+      if (isMobileView && !reducedMotion && lastDrawTime && now - lastDrawTime < 30) {
+        if (!document.hidden) {
+          rafId = requestAnimationFrame(draw);
+        }
+        return;
+      }
+      const step = isMobileView ? 2 : 1;
+      lastDrawTime = now;
+
+      const cw = canvas.width;
+      const ch = canvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+      frame += step;
+      if (Math.random() < (isMobileView ? 0.036 : 0.018)) spawnPulse();
 
       const dustParallax = scrollY * 0.1;
       const nodeParallax = scrollY * 0.3;
       const mouseOffsetX = mouseRef.current.x * 0.02;
       const mouseOffsetY = mouseRef.current.y * 0.02;
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
-      dust.forEach((d) => {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.beginPath();
+      for (let i = 0; i < dust.length; i += 1) {
+        const d = dust[i];
         const dx = Math.sin(frame * d.phaseSpeed + d.phaseX) * d.driftRange;
         const dy = Math.cos(frame * d.phaseSpeed + d.phaseY) * d.driftRange;
         d.x = d.baseX + dx;
         d.y = d.baseY + dy - dustParallax;
-        ctx.globalAlpha = d.opacity;
-        ctx.beginPath();
+        if (d.y < -10 || d.y > ch + 10) continue;
+        ctx.moveTo(d.x + d.size, d.y);
         ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
-        ctx.fill();
-      });
+      }
+      ctx.fill();
 
-      ctx.globalAlpha = 1;
-      nodes.forEach((n) => {
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
         const dx = Math.sin(frame * n.phaseSpeed + n.phaseX) * n.driftRange;
         const dy = Math.cos(frame * n.phaseSpeed + n.phaseY) * n.driftRange;
         n.x = n.baseX + dx + mouseOffsetX;
         n.y = n.baseY + dy - nodeParallax + mouseOffsetY;
         const breath = Math.sin(frame * n.breathSpeed + n.breathPhase) * 0.12;
         n.opacity = Math.max(0.08, n.baseOpacity + breath);
-      });
+      }
 
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
       ctx.lineWidth = 0.5;
       ctx.beginPath();
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
+        if (a.y < -220 || a.y > ch + 220) continue;
         for (let j = i + 1; j < nodes.length; j += 1) {
           const b = nodes[j];
           const dx = a.x - b.x;
+          if (dx > 200 || dx < -200) continue;
           const dy = a.y - b.y;
-          if (Math.sqrt(dx * dx + dy * dy) < 200) {
+          if (dy > 200 || dy < -200) continue;
+          if (dx * dx + dy * dy < 40000) {
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
           }
@@ -158,63 +185,67 @@ export default function AirplaneGridCanvas() {
       }
       ctx.stroke();
 
-      const enableGlow = window.innerWidth > 768;
-
       for (let idx = pulses.length - 1; idx >= 0; idx -= 1) {
         const p = pulses[idx];
-        p.progress += p.speed;
+        p.progress += p.speed * step;
         if (p.progress >= 1) {
           pulses.splice(idx, 1);
           continue;
         }
         const px = p.startNode.x + (p.endNode.x - p.startNode.x) * p.progress;
         const py = p.startNode.y + (p.endNode.y - p.startNode.y) * p.progress;
-        ctx.fillStyle = p.color;
+        if (py < -20 || py > ch + 20) continue;
         if (enableGlow) {
-          ctx.shadowBlur = 6;
-          ctx.shadowColor = p.color;
+          ctx.fillStyle = p.glowColor;
+          ctx.beginPath();
+          ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+          ctx.fill();
         }
+        ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(px, py, 1.8, 0, Math.PI * 2);
         ctx.fill();
-        if (enableGlow) ctx.shadowBlur = 0;
       }
 
-      nodes.forEach((n) => {
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        if (n.y < -20 || n.y > ch + 20) continue;
+        if (n.isAmber && enableGlow) {
+          ctx.fillStyle = `rgba(245, 158, 11, ${(n.opacity + 0.1) * 0.28})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.size * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.fillStyle = n.isAmber
           ? `rgba(245, 158, 11, ${n.opacity + 0.1})`
           : `rgba(255, 255, 255, ${n.opacity})`;
-        if (n.isAmber && enableGlow) {
-          ctx.shadowBlur = 6;
-          ctx.shadowColor = 'rgba(245, 158, 11, 0.6)';
-        }
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
         ctx.fill();
-        if (enableGlow) ctx.shadowBlur = 0;
-      });
+      }
 
       const trail = trailRef.current;
       for (let i = trail.length - 1; i >= 0; i -= 1) {
         const t = trail[i];
-        t.alpha -= t.decay;
-        t.size -= 0.08;
-        t.x += t.vx;
-        t.y += t.vy;
+        t.alpha -= t.decay * step;
+        t.size -= 0.08 * step;
+        t.x += t.vx * step;
+        t.y += t.vy * step;
         if (t.alpha <= 0 || t.size <= 0) {
           trail.splice(i, 1);
           continue;
         }
-        ctx.fillStyle = `rgba(245, 158, 11, ${t.alpha * 0.75})`;
         if (enableGlow) {
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = 'rgba(245, 158, 11, 0.8)';
+          ctx.fillStyle = `rgba(245, 158, 11, ${t.alpha * 0.2})`;
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, t.size * 2, 0, Math.PI * 2);
+          ctx.fill();
         }
+        ctx.fillStyle = `rgba(245, 158, 11, ${t.alpha * 0.75})`;
         ctx.beginPath();
         ctx.arc(t.x, t.y, t.size, 0, Math.PI * 2);
         ctx.fill();
       }
-      if (enableGlow) ctx.shadowBlur = 0;
 
       if (!reducedMotion && !document.hidden) {
         rafId = requestAnimationFrame(draw);

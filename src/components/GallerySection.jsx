@@ -15,9 +15,9 @@ function GalleryFlipCard({ item, index }) {
       <div className="gallery-card-inner">
         <div className="gallery-card-front">
           <img
-            src={media ? media.src : item.src}
-            srcSet={media ? media.srcSet : undefined}
             sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 310px"
+            srcSet={media ? media.srcSet : undefined}
+            src={media ? media.src : item.src}
             width={media?.width}
             height={media?.height}
             alt={item.title}

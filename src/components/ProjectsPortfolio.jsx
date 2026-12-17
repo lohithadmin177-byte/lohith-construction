@@ -33,9 +33,9 @@ export default function ProjectsPortfolio() {
               >
                 <div className="portfolio-img-wrapper">
                   <img
-                    src={media ? media.src : project.image}
-                    srcSet={media ? media.srcSet : undefined}
                     sizes="(max-width: 768px) 280px, 320px"
+                    srcSet={media ? media.srcSet : undefined}
+                    src={media ? media.src : project.image}
                     width={media?.width}
                     height={media?.height}
                     alt={project.name}

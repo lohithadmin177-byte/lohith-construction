@@ -56,6 +56,8 @@ function TestimonialsCanvas() {
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      ctx.fillStyle = 'rgba(255, 179, 0, 0.3)';
+      ctx.beginPath();
       for (const p of particles) {
         if (!reducedMotion) {
           p.x += p.vx;
@@ -63,23 +65,27 @@ function TestimonialsCanvas() {
           if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
           if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
         }
-        ctx.beginPath();
+        ctx.moveTo(p.x + p.r, p.y);
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 179, 0, 0.3)';
-        ctx.fill();
       }
+      ctx.fill();
 
+      ctx.lineWidth = 0.6;
       for (let i = 0; i < particles.length; i += 1) {
+        const a = particles[i];
         for (let j = i + 1; j < particles.length; j += 1) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
+          const b = particles[j];
+          const dx = a.x - b.x;
+          if (dx > 150 || dx < -150) continue;
+          const dy = a.y - b.y;
+          if (dy > 150 || dy < -150) continue;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 22500) {
+            const dist = Math.sqrt(distSq);
             ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
             ctx.strokeStyle = `rgba(255, 179, 0, ${0.08 * (1 - dist / 150)})`;
-            ctx.lineWidth = 0.6;
             ctx.stroke();
           }
         }

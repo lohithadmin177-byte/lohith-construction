@@ -2,15 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function HeroSection() {
   const videoRef = useRef(null);
+  const posterRef = useRef(null);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
   );
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
-    const onChange = (e) => setIsMobile(e.matches);
+    const onChange = (e) => {
+      if (posterRef.current) posterRef.current.style.opacity = '1';
+      setIsMobile(e.matches);
+    };
     setIsMobile(mq.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -21,39 +24,17 @@ export default function HeroSection() {
     const saveData = Boolean(navigator.connection?.saveData);
     if (reducedMotion || saveData) return undefined;
 
-    let started = false;
+    let rafId;
     let timerId;
-    const startVideo = () => {
-      if (started) return;
-      started = true;
-      cleanupTriggers();
-      setShouldLoadVideo(true);
-    };
-
-    const cleanupTriggers = () => {
-      if (timerId) clearTimeout(timerId);
-      window.removeEventListener('pointerdown', startVideo);
-      window.removeEventListener('scroll', startVideo);
-      window.removeEventListener('keydown', startVideo);
-    };
-
-    window.addEventListener('pointerdown', startVideo, { passive: true, once: true });
-    window.addEventListener('scroll', startVideo, { passive: true, once: true });
-    window.addEventListener('keydown', startVideo, { passive: true, once: true });
-
-    const scheduleAfterLoad = () => {
-      timerId = window.setTimeout(startVideo, 2200);
-    };
-
-    if (document.readyState === 'complete') {
-      scheduleAfterLoad();
-    } else {
-      window.addEventListener('load', scheduleAfterLoad, { once: true });
-    }
+    rafId = window.requestAnimationFrame(() => {
+      timerId = window.setTimeout(() => {
+        setShouldLoadVideo(true);
+      }, 120);
+    });
 
     return () => {
-      cleanupTriggers();
-      window.removeEventListener('load', scheduleAfterLoad);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (timerId) window.clearTimeout(timerId);
     };
   }, []);
 
@@ -62,7 +43,11 @@ export default function HeroSection() {
     const videoEl = videoRef.current;
     if (!videoEl) return undefined;
 
-    const onPlaying = () => setVideoPlaying(true);
+    const onPlaying = () => {
+      if (posterRef.current) {
+        posterRef.current.style.opacity = '0';
+      }
+    };
     videoEl.addEventListener('playing', onPlaying);
 
     const tryPlay = () => {
@@ -131,16 +116,17 @@ export default function HeroSection() {
           }`}
         >
           <img
+            ref={posterRef}
             src={posterSrc}
             alt=""
             aria-hidden="true"
             width={posterWidth}
             height={posterHeight}
             loading="eager"
-            decoding="sync"
+            decoding="async"
             fetchPriority="high"
             className={`hero-video ${isMobile ? 'hero-video-mobile-src' : ''}`}
-            style={{ opacity: videoPlaying ? 0 : 1, transition: 'opacity 0.4s ease' }}
+            style={{ opacity: 1, transition: 'opacity 0.4s ease' }}
           />
           {shouldLoadVideo && (
             <video

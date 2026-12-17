@@ -55,8 +55,8 @@ export const OPTIMIZED_MEDIA = {
     "height": 512
   },
   "/projects/sho.jpg": {
-    "src": "/optimized/projects/sho-480.webp",
-    "srcSet": "/optimized/projects/sho-480.webp 410w, /optimized/projects/sho-800.webp 410w",
+    "src": "/optimized/projects/sho-800.webp",
+    "srcSet": undefined,
     "width": 410,
     "height": 512
   },

@@ -24,27 +24,33 @@ export default function App() {
       ? 'interiors'
       : 'home'
   );
+  const currentViewRef = useRef(currentView);
   const pendingTargetRef = useRef(null);
 
   useEffect(() => {
-    const syncFromHash = () => {
+    const syncFromHash = (isInitial = false) => {
+      const prevView = currentViewRef.current;
       if (window.location.hash === '#interiors') {
         pendingTargetRef.current = null;
+        currentViewRef.current = 'interiors';
         setCurrentView('interiors');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         const targetId = window.location.hash.replace('#', '');
-        pendingTargetRef.current = targetId || null;
+        const switchingFromInteriors = prevView !== 'home';
+        pendingTargetRef.current = (switchingFromInteriors || isInitial) && targetId ? targetId : null;
+        currentViewRef.current = 'home';
         setCurrentView('home');
-        if (targetId) {
+        if (isInitial && targetId && !switchingFromInteriors) {
           document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
         }
       }
     };
 
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    syncFromHash(true);
+    const onHashChange = () => syncFromHash(false);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   useEffect(() => {

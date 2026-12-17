@@ -74,20 +74,14 @@ section[id],
 }
 
 .section-odd {
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
   background-color: #0a0a0a59;
 }
 
 .section-even {
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
   background-color: #0e0e0e73;
 }
 
 .section-slate {
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
   background-color: #1a1e2380;
 }
 
@@ -1156,9 +1150,7 @@ section[id],
 }
 
 .portfolio-card {
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  background: #ffffff05;
+  background: rgba(16, 16, 16, 0.58);
   border: 1px solid #ffffff0f;
   border-radius: 20px;
   flex-direction: column;
@@ -1214,13 +1206,11 @@ section[id],
 }
 
 .portfolio-ready-badge {
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   color: #10b981;
   font-family: var(--font-heading), sans-serif;
   letter-spacing: 0.5px;
   z-index: 10;
-  background: #0a0a0a99;
+  background: rgba(10, 10, 10, 0.78);
   border: 1px solid #10b9814d;
   border-radius: 20px;
   padding: 6px 14px;
@@ -2479,8 +2469,6 @@ section[id],
 }
 
 .gallery-card-back {
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   color: #fff;
   background: #0e0e0efa;
   flex-direction: column;
