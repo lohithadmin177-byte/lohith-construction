@@ -27,14 +27,14 @@ export default function ParticlesBackground() {
           background: { color: { value: 'transparent' } },
           particles: {
             number: { value: 80, density: { enable: true, area: 800 } },
-            color: { value: '#ffb300' },
+            color: { value: '#d4af37' },
             shape: { type: 'circle' },
             opacity: { value: 0.4, random: true },
             size: { value: { min: 1, max: 4 } },
             links: {
               enable: true,
               distance: 120,
-              color: '#ffb300',
+              color: '#d4af37',
               opacity: 0.2,
               width: 0.5,
             },

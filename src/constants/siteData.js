@@ -91,188 +91,226 @@ export const PORTFOLIO_PROJECTS = [
   },
 ];
 
+export const PROCESS_STAGES = [
+  {
+    title: 'Consultation',
+    summary:
+      'Site feasibility review, plot orientation assessment, transparent cost breakdown with zero escalation clauses, and legal title & home-loan guidance.',
+    detail: 'Fixed-price contract signed before ground breaks',
+    image: '/projects/dar.jpg',
+  },
+  {
+    title: 'Planning & Design',
+    summary:
+      'Architectural space planning coordinated alongside in-house structural blueprints and critical-path construction scheduling.',
+    detail: 'Handover milestones committed directly in contract',
+    image: '/projects/indi.jpeg',
+  },
+  {
+    title: 'Engineering',
+    summary:
+      'Certified geotechnical soil testing, deep pile or raft foundation engineering, pre-construction anti-termite treatment, and RMC M25 structural mix.',
+    detail: 'JSW Neosteel Fe-550 & Ultratech Concrete specification',
+    image: '/projects/ved.jpg',
+  },
+  {
+    title: 'Construction',
+    summary:
+      'Dedicated full-time civil engineer stationed on site daily with strict 14-day logged wet curing and zero third-party subcontracting.',
+    detail: 'Insulated AAC blocks & multi-layer waterproofing',
+    image: '/projects/IMG_2758.jpeg',
+  },
+  {
+    title: 'Quality Inspection',
+    summary:
+      'Independent third-party structural verification and comprehensive snag audit verifying plumbing, Finolex wiring, Legrand switchgear, and finishes.',
+    detail: 'Verified sign-off prior to client walkthrough',
+    image: '/projects/goldencastle.png',
+  },
+  {
+    title: 'Handover',
+    summary:
+      'On-schedule key handover backed by clean title documentation, 10-year terrace waterproofing protection, and our 50-year structural warranty.',
+    detail: 'Covered structural framework & direct support',
+    image: '/projects/IMG_3314.jpeg',
+  },
+];
+
 export const GALLERY_ITEMS = [
   {
     src: '/projects/IMG_3314.jpeg',
-    title: 'Minimalist Bedroom',
-    location: 'Medavakkam, Chennai',
-    desc: 'An ultra-sleek sleeping chamber featuring low-profile custom furniture and warm acoustical panel work.',
+    title: 'Glass-Wardrobe Bedroom',
+    desc: 'Bedroom featuring an upholstered beige bed, tinted-glass sliding wardrobe, overhead storage cabinets, built-in dressing table, and ceiling track lights.',
     category: 'Bedroom',
   },
   {
     src: '/projects/1 (3).jpeg',
-    title: 'Luxe Lounge Suite',
-    location: 'Perumbakkam, Chennai',
-    desc: 'A bespoke living area featuring luxury wall paneling, custom brass accents, and recessed LED warmth.',
-    category: 'Living Room',
+    title: 'Marble Island Kitchen',
+    desc: 'Open kitchen anchored by a white veined marble island with timber bar stools, matte grey cabinets, tall walnut pantry with built-in ovens and wine cooler, and garden windows.',
+    category: 'Kitchen',
   },
   {
     src: '/projects/IMG_3321.jpeg',
-    title: 'Culinary Studio',
-    location: 'Perumbakkam, Chennai',
-    desc: 'Secondary gourmet arena complete with high-capacity extraction systems and bespoke islands.',
-    category: 'Kitchen',
-  },
-  {
-    src: '/projects/1 (7).jpeg',
-    title: 'Executive Den',
-    location: 'Anna Nagar, Chennai',
-    desc: 'Sophisticated private study featuring leather seating, smart automation, and integrated library shelving.',
-    category: 'Home Office',
-  },
-  {
-    src: '/projects/IMG_3316.jpeg',
-    title: 'Pinnacle Dining Hall',
-    location: 'Anna Nagar, Chennai',
-    desc: 'A grand dining room crafted with rare stonework, custom chandeliers, and elegant wall finishes.',
-    category: 'Dining Room',
-  },
-  {
-    src: '/projects/1 (1).jpeg',
-    title: 'Sanctuary Ensuite',
-    location: 'Perumbakkam, Chennai',
-    desc: 'A spa-grade master bath highlighting floating concrete vanities, rainfall fixtures, and a walk-in glass shower.',
-    category: 'Bathroom',
-  },
-  {
-    src: '/projects/1 (6).jpeg',
-    title: 'Veranda Lounge',
-    location: 'Sholinganallur, Chennai',
-    desc: 'Semi-outdoor relaxation deck integrating natural landscaping with premium weather-resistant finishes.',
-    category: 'Outdoor',
-  },
-  {
-    src: '/projects/jap.jpeg',
-    title: 'Skyline Penthouse',
-    location: 'Sholinganallur, Chennai',
-    desc: 'Double-volume ceiling heights featuring premium floor-to-ceiling panoramic glass work and open-plan living.',
-    category: 'Penthouse',
-  },
-  {
-    src: '/projects/1 (2).jpeg',
-    title: 'Monolithic Kitchen',
-    location: 'Pallikaranai, Chennai',
-    desc: 'High-end culinary space boasting marble waterfall counters, hidden storage, and professional cooking gear.',
-    category: 'Kitchen',
-  },
-  {
-    src: '/projects/1 (5).jpeg',
-    title: 'Modernist Foyer',
-    location: 'Sithalapakkam, Chennai',
-    desc: 'A high-impact entry space with custom structural metal elements and premium geometric stone flooring.',
-    category: 'Foyer',
-  },
-  {
-    src: '/projects/1 (4).jpeg',
-    title: 'Premium Living Space',
-    location: 'Medavakkam, Chennai',
-    desc: 'A thoughtfully designed living space featuring rich textures, curated lighting, and bespoke millwork.',
-    category: 'Living Room',
-  },
-  {
-    src: '/projects/1 (8).jpeg',
-    title: 'Signature Suite',
-    location: 'Medavakkam, Chennai',
-    desc: 'A refined residential suite showcasing artful composition, bespoke cabinetry, and premium material finishes.',
+    title: 'Backlit Wall Bedroom',
+    desc: 'Contemporary bedroom with dark brown side wall panels, warm vertical sconces, a backlit geometric wall frame above the grey upholstered bed, and marble-look floor tiles.',
     category: 'Bedroom',
   },
   {
+    src: '/projects/1 (7).jpeg',
+    title: 'Walnut Vanity Bathroom',
+    desc: 'Dark slate tile bathroom featuring slatted wood paneling, a floating black-top walnut vanity, white vessel basin, brass wall faucet, backlit round mirror, and matte black tub.',
+    category: 'Bathroom',
+  },
+  {
+    src: '/projects/IMG_3316.jpeg',
+    title: 'Crimson Velvet Bedroom',
+    desc: 'Bedroom centered around a deep crimson velvet bed frame, white framed botanical wall panels, twin glass globe bedside pendants, and a black-framed grid mirror.',
+    category: 'Bedroom',
+  },
+  {
+    src: '/projects/1 (1).jpeg',
+    title: 'Double-Height Staircase Hall',
+    desc: 'Two-storey open hall featuring floating white steps, glass stair railings, a lit wall handrail, floor-to-ceiling garden windows, and a bronze sculpture.',
+    category: 'Hallway',
+  },
+  {
+    src: '/projects/1 (6).jpeg',
+    title: 'Travertine Tub Bathroom',
+    desc: 'Bright beige stone bathroom featuring a freestanding oval tub beneath a skylight, frameless glass rain shower, floating wood vanity with brass fixtures, and mirror cabinets.',
+    category: 'Bathroom',
+  },
+  {
+    src: '/projects/jap.jpeg',
+    title: 'Garden-View Living Room',
+    desc: 'Sunlit living room with black-framed garden glass doors, sheer curtains, cream linen sofa, solid oak coffee table, woven rug, armchair, and wooden sideboard.',
+    category: 'Living Room',
+  },
+  {
+    src: '/projects/1 (2).jpeg',
+    title: 'Emerald Velvet Dining Room',
+    desc: 'Formal dining room featuring a polished walnut dining table for eight, emerald-green velvet chairs, charcoal wall with brass inlay lines, brass globe chandelier, and marble floor.',
+    category: 'Dining Room',
+  },
+  {
+    src: '/projects/1 (5).jpeg',
+    title: 'Linen Sectional Living Room',
+    desc: 'Living room with textured beige walls, an L-shaped linen sectional sofa, solid oak coffee table, jute rug, recessed wood wall shelves, and tall garden doors.',
+    category: 'Living Room',
+  },
+  {
+    src: '/projects/1 (4).jpeg',
+    title: 'Walnut Library Study',
+    desc: 'Private reading and study room with floor-to-ceiling illuminated walnut bookshelves, a cognac leather armchair with ottoman, brass floor lamp, timber ceiling, and garden window.',
+    category: 'Home Office',
+  },
+  {
+    src: '/projects/1 (8).jpeg',
+    title: 'Concrete Desk Home Office',
+    desc: 'Home workspace featuring a wood and matte-black slatted wall with lit display niches, concrete waterfall desk with wood front panel, mesh task chair, and garden windows.',
+    category: 'Home Office',
+  },
+  {
     src: '/projects/1 (9).jpeg',
-    title: 'Heritage Courtyard',
-    location: 'Pallikaranai, Chennai',
-    desc: 'An elegant courtyard-inspired layout blending classical motifs with contemporary luxury detailing.',
-    category: 'Outdoor',
+    title: 'Pivot-Door Entry Foyer',
+    desc: 'Double-height entry foyer with a tall black wood pivot door, glass globe chandelier, floating oak stairs with glass railing, veined white marble floor, and floating wood console.',
+    category: 'Foyer',
   },
   {
     src: '/projects/1 (10).jpeg',
-    title: 'Grand Master Suite',
-    location: 'Perumbakkam, Chennai',
-    desc: 'A lavish master bedroom retreat featuring bespoke furniture, statement lighting, and artisan wall textures.',
+    title: 'Wood-Slat Master Bedroom',
+    desc: 'Master bedroom featuring a full-height vertical oak slat headboard wall, solid wood bed frame, warm bedside table lamps, armchair, oak plank floor, and full-height woodland window.',
     category: 'Bedroom',
   },
   {
     src: '/projects/1 (11).jpeg',
-    title: 'Designer Kitchen',
-    location: 'Sholinganallur, Chennai',
-    desc: 'A precision-crafted modular kitchen with integrated appliances, statement backsplash, and premium countertops.',
-    category: 'Kitchen',
+    title: 'Marble Double-Vanity Bathroom',
+    desc: 'Master bathroom lined in veined white and gold marble, with a carved black stone soaking tub, floating walnut double vanity with underglow, skylight, and walk-in rain shower.',
+    category: 'Bathroom',
   },
   {
     src: '/projects/1 (12).jpeg',
-    title: 'Refined Living Hall',
-    location: 'Anna Nagar, Chennai',
-    desc: 'A spacious, light-filled living hall finished with curated art, statement furniture, and ambient lighting.',
-    category: 'Living Room',
+    title: 'Wood-Slat Yoga Room',
+    desc: 'Quiet yoga and meditation room with a vertical oak slat accent wall, three paper lantern ceiling lights, low wooden bench, tall brass-framed mirror, and cork exercise mats.',
+    category: 'Yoga Room',
   },
 ];
 
-// For the 7 paths that returned HTTP 404 on the origin server, exact downloaded
-// interior photos matching each title are used so zero images are broken.
 export const INTERIORS_SHOWCASE = [
   {
     image: '/projects/1 (3).jpeg',
-    title: 'Luxe Lounge Suite',
-    subtitle: 'Warm Oak & Brass accents',
+    title: 'Marble Island Kitchen',
+    subtitle: 'Marble Waterfall Island & Walnut Pantry',
+    category: 'Kitchen',
     variant: 'variant-1',
   },
   {
     image: '/projects/1 (2).jpeg',
-    title: 'Monolithic Kitchen',
-    subtitle: 'Brushed Steel & Charcoal Marble',
+    title: 'Emerald Velvet Dining Room',
+    subtitle: 'Walnut Dining Table & Brass-Inlaid Feature Wall',
+    category: 'Dining Room',
     variant: 'variant-2',
   },
   {
     image: '/projects/IMG_3314.jpeg',
-    title: 'Minimalist Bedroom',
-    subtitle: 'Soft Textures & Ambient Shadow Play',
+    title: 'Glass-Wardrobe Bedroom',
+    subtitle: 'Tinted-Glass Wardrobe & Built-In Dressing Desk',
+    category: 'Bedroom',
     variant: 'variant-3',
   },
   {
     image: '/projects/1 (7).jpeg',
-    title: 'Executive Den',
-    subtitle: 'Deep Walnut Panels & Recessed Lighting',
+    title: 'Walnut Vanity Bathroom',
+    subtitle: 'Slatted Wood Wall & Backlit Round Mirror',
+    category: 'Bathroom',
     variant: 'variant-1',
   },
   {
     image: '/projects/1 (9).jpeg',
-    title: 'Atrium Gallery',
-    subtitle: 'Floating Steps & High Ceilings',
+    title: 'Pivot-Door Entry Foyer',
+    subtitle: 'Black Pivot Door & Floating Oak Stairs',
+    category: 'Foyer',
     variant: 'variant-2',
   },
   {
     image: '/projects/IMG_3316.jpeg',
-    title: 'Pinnacle Dining Hall',
-    subtitle: 'Glass-morphic Table & Chandelier',
+    title: 'Crimson Velvet Bedroom',
+    subtitle: 'Red Velvet Bed & Framed Botanical Wall Panels',
+    category: 'Bedroom',
     variant: 'variant-3',
   },
   {
     image: '/projects/1 (6).jpeg',
-    title: 'Veranda Lounge',
-    subtitle: 'Indoor Palms & Woven Screen',
+    title: 'Travertine Tub Bathroom',
+    subtitle: 'Skylit Oval Tub & Glass Rain Shower',
+    category: 'Bathroom',
     variant: 'variant-1',
   },
   {
     image: '/projects/IMG_3318.jpeg',
-    title: 'Sanctuary Ensuite',
-    subtitle: 'Matte Black Fixtures & Terrazzo',
+    title: 'Glass-Wardrobe Bedroom (Dressing View)',
+    subtitle: 'Front View with Built-In Dressing Desk & Bed',
+    category: 'Bedroom',
     variant: 'variant-2',
   },
   {
     image: '/projects/1 (5).jpeg',
-    title: 'Modernist Foyer',
-    subtitle: 'Architectural Pivoting Portal',
+    title: 'Linen Sectional Living Room',
+    subtitle: 'L-Shaped Linen Sofa & Recessed Wood Shelves',
+    category: 'Living Room',
     variant: 'variant-3',
   },
   {
     image: '/projects/jap.jpeg',
-    title: 'Skyline Penthouse',
-    subtitle: 'Double-height Glazing & Concrete Loft',
+    title: 'Garden-View Living Room',
+    subtitle: 'Cream Linen Sofa & Solid Oak Coffee Table',
+    category: 'Living Room',
     variant: 'variant-1',
   },
   {
     image: '/projects/IMG_3321.jpeg',
-    title: 'Culinary Studio',
-    subtitle: 'Seamless White Quartz Countertop',
+    title: 'Backlit Wall Bedroom',
+    subtitle: 'Espresso Wall Panels & Warm Sconces',
+    category: 'Bedroom',
     variant: 'variant-2',
   },
 ];
@@ -439,7 +477,7 @@ export const TESTIMONIALS = [
   },
 ];
 
-export const BADGE_COLORS = ['#d4af37', '#1a365d', '#2f855a', '#4a5568', '#dd6b20'];
+export const BADGE_COLORS = ['#d4af37'];
 
 export const FAQ_ITEMS = [
   {

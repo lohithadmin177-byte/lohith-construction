@@ -115,8 +115,8 @@ export default function AirplaneGridCanvas() {
         progress: 0,
         speed: 0.02 + Math.random() * 0.025,
         isAmber: startNode.isAmber,
-        color: startNode.isAmber ? 'rgba(245, 158, 11, 0.9)' : 'rgba(255, 255, 255, 0.9)',
-        glowColor: startNode.isAmber ? 'rgba(245, 158, 11, 0.22)' : 'rgba(255, 255, 255, 0.2)',
+        color: startNode.isAmber ? 'rgba(212, 175, 55, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+        glowColor: startNode.isAmber ? 'rgba(212, 175, 55, 0.22)' : 'rgba(255, 255, 255, 0.2)',
       });
     };
 
@@ -211,13 +211,13 @@ export default function AirplaneGridCanvas() {
         const n = nodes[i];
         if (n.y < -20 || n.y > ch + 20) continue;
         if (n.isAmber && enableGlow) {
-          ctx.fillStyle = `rgba(245, 158, 11, ${(n.opacity + 0.1) * 0.28})`;
+          ctx.fillStyle = `rgba(212, 175, 55, ${(n.opacity + 0.1) * 0.28})`;
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.size * 2.6, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.fillStyle = n.isAmber
-          ? `rgba(245, 158, 11, ${n.opacity + 0.1})`
+          ? `rgba(212, 175, 55, ${n.opacity + 0.1})`
           : `rgba(255, 255, 255, ${n.opacity})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
@@ -236,12 +236,12 @@ export default function AirplaneGridCanvas() {
           continue;
         }
         if (enableGlow) {
-          ctx.fillStyle = `rgba(245, 158, 11, ${t.alpha * 0.2})`;
+          ctx.fillStyle = `rgba(212, 175, 55, ${t.alpha * 0.2})`;
           ctx.beginPath();
           ctx.arc(t.x, t.y, t.size * 2, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = `rgba(245, 158, 11, ${t.alpha * 0.75})`;
+        ctx.fillStyle = `rgba(212, 175, 55, ${t.alpha * 0.75})`;
         ctx.beginPath();
         ctx.arc(t.x, t.y, t.size, 0, Math.PI * 2);
         ctx.fill();

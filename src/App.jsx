@@ -28,13 +28,17 @@ export default function App() {
   const pendingTargetRef = useRef(null);
 
   useEffect(() => {
+    const getScrollBehavior = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
     const syncFromHash = (isInitial = false) => {
       const prevView = currentViewRef.current;
+      const behavior = getScrollBehavior();
       if (window.location.hash === '#interiors') {
         pendingTargetRef.current = null;
         currentViewRef.current = 'interiors';
         setCurrentView('interiors');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior });
       } else {
         const targetId = window.location.hash.replace('#', '');
         const switchingFromInteriors = prevView !== 'home';
@@ -42,7 +46,7 @@ export default function App() {
         currentViewRef.current = 'home';
         setCurrentView('home');
         if (isInitial && targetId && !switchingFromInteriors) {
-          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById(targetId)?.scrollIntoView({ behavior });
         }
       }
     };
@@ -57,8 +61,11 @@ export default function App() {
     if (currentView === 'home' && pendingTargetRef.current) {
       const targetId = pendingTargetRef.current;
       pendingTargetRef.current = null;
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
       requestAnimationFrame(() => {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById(targetId)?.scrollIntoView({ behavior });
       });
     }
   }, [currentView]);
