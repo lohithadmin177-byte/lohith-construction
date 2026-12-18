@@ -680,6 +680,24 @@ section.interiors-page.arch-interiors-page {
   display: block;
 }
 
+.trust-warranty-statement {
+  margin: 0;
+  padding: 20px 22px;
+  background-color: var(--arch-card);
+  border-top: 1px solid var(--arch-border);
+  border-left: 3px solid var(--lohith-gold);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--arch-text);
+}
+
+.trust-warranty-highlight {
+  color: var(--lohith-gold);
+  font-weight: 700;
+}
+
 .trust-stat-matrix {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

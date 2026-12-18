@@ -36,6 +36,11 @@ export default function WhyLohith() {
               />
             </div>
 
+            <p className="trust-warranty-statement">
+              We are the only construction company in Tamil Nadu offering a{' '}
+              <span className="trust-warranty-highlight">50-year structural warranty</span>.
+            </p>
+
             <div className="trust-stat-matrix">
               <div className="trust-stat-box">
                 <span className="trust-stat-val">20+</span>

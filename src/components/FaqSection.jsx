@@ -48,7 +48,7 @@ export default function FaqSection() {
                 <div key={item.question} className="faq-editorial-item">
                   <button
                     type="button"
-                    className={`faq-editorial-trigger faq-question-btn ${isOpen ? 'open' : ''}`}
+                    className={`faq-editorial-trigger ${isOpen ? 'open' : ''}`}
                     onClick={() => toggleItem(idx)}
                     aria-expanded={isOpen}
                   >

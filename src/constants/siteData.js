@@ -1,5 +1,4 @@
 export const WHATSAPP_NUMBER_DISPLAY = '+91 93810 34355';
-export const WHATSAPP_NUMBER_RAW = '919381034355';
 export const WHATSAPP_URL = 'https://wa.me/919381034355';
 export const PHONE_HREF = 'tel:+919381034355';
 export const INSTAGRAM_URL = 'https://www.instagram.com/lohithconstruction/';
@@ -88,6 +87,20 @@ export const PORTFOLIO_PROJECTS = [
     image: '/projects/goldencastle.png',
     isSoldOut: false,
     isReadyToMoveIn: true,
+  },
+  {
+    id: 'medavakkam-med-1',
+    name: 'Commercial & Residential',
+    location: 'Medavakkam, Chennai',
+    image: '/projects/med.jpg',
+    isSoldOut: false,
+  },
+  {
+    id: 'medavakkam-med-2',
+    name: 'Residential Apartments',
+    location: 'Medavakkam, Chennai',
+    image: '/projects/med (2).jpg',
+    isSoldOut: false,
   },
 ];
 
@@ -476,8 +489,6 @@ export const TESTIMONIALS = [
     rating: 5,
   },
 ];
-
-export const BADGE_COLORS = ['#d4af37'];
 
 export const FAQ_ITEMS = [
   {

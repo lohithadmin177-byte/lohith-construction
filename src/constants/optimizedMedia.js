@@ -173,5 +173,17 @@ export const OPTIMIZED_MEDIA = {
     "srcSet": "/optimized/projects/img_3318-480.webp 480w, /optimized/projects/img_3318-800.webp 800w",
     "width": 800,
     "height": 600
+  },
+  "/projects/med.jpg": {
+    "src": "/optimized/projects/med-480.webp",
+    "srcSet": "/optimized/projects/med-480.webp 480w, /optimized/projects/med-800.webp 800w",
+    "width": 800,
+    "height": 1000
+  },
+  "/projects/med (2).jpg": {
+    "src": "/optimized/projects/med-2--480.webp",
+    "srcSet": "/optimized/projects/med-2--480.webp 480w, /optimized/projects/med-2--800.webp 800w",
+    "width": 800,
+    "height": 605
   }
 };
