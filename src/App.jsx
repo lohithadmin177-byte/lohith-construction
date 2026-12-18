@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import AirplaneGridCanvas from './components/AirplaneGridCanvas';
 import BrandAuthority from './components/BrandAuthority';
+import ContactStrip from './components/ContactStrip';
 import DiscoveryHub from './components/DiscoveryHub';
 import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
@@ -97,6 +98,7 @@ export default function App() {
             <Testimonials />
             <FaqSection />
             <DiscoveryHub />
+            <ContactStrip />
           </>
         )}
       </main>

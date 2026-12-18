@@ -1058,6 +1058,127 @@ section.interiors-page.arch-interiors-page {
 }
 
 /* ==========================================================================
+   CONTACT STRIP SECTION (BETWEEN #connect AND FOOTER)
+   ========================================================================== */
+.contact-strip-section {
+  position: relative;
+  z-index: 2;
+  background-color: var(--arch-bg);
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+  padding: 84px 28px;
+  overflow: hidden;
+}
+
+.contact-strip-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 760px 340px at 50% 45%,
+    rgba(212, 175, 55, 0.065) 0%,
+    rgba(24, 24, 24, 0.4) 45%,
+    transparent 76%
+  );
+}
+
+.contact-strip-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
+}
+
+.contact-strip-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: 20px 24px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-decoration: none;
+  transition:
+    transform 0.24s var(--arch-ease),
+    border-color 0.24s var(--arch-ease),
+    background-color 0.24s var(--arch-ease);
+}
+
+.contact-strip-card:hover {
+  transform: translateY(-5px);
+}
+
+.contact-strip-card:active {
+  transform: translateY(-2px);
+}
+
+.contact-strip-card:focus-visible {
+  outline: 2px solid var(--lohith-gold);
+  outline-offset: 4px;
+}
+
+.contact-strip-icon-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lohith-gold);
+  background-color: rgba(24, 24, 24, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  margin-bottom: 20px;
+  transition:
+    border-color 0.24s var(--arch-ease),
+    background-color 0.24s var(--arch-ease),
+    box-shadow 0.24s var(--arch-ease),
+    transform 0.24s var(--arch-ease);
+}
+
+.contact-strip-card:hover .contact-strip-icon-ring,
+.contact-strip-card:focus-visible .contact-strip-icon-ring {
+  border-color: rgba(212, 175, 55, 0.85);
+  background-color: rgba(212, 175, 55, 0.1);
+  box-shadow:
+    0 0 26px rgba(212, 175, 55, 0.32),
+    inset 0 0 14px rgba(212, 175, 55, 0.12);
+}
+
+.contact-strip-label {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lohith-gold);
+  margin-bottom: 10px;
+}
+
+.contact-strip-heading {
+  font-family: var(--font-heading);
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--arch-text);
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.contact-strip-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--arch-text-muted);
+  max-width: 34ch;
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1100px) {
@@ -1117,12 +1238,37 @@ section.interiors-page.arch-interiors-page {
   section.interiors-page.arch-interiors-page {
     padding: 112px 20px 80px;
   }
+
+  .contact-strip-section {
+    padding: 64px 20px;
+  }
+
+  .contact-strip-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact-strip-card {
+    padding: 16px 18px;
+  }
 }
 
 @media (max-width: 480px) {
   .arch-section {
     padding: 60px 16px;
     scroll-margin-top: 72px;
+  }
+
+  .contact-strip-section {
+    padding: 52px 16px;
+  }
+
+  .contact-strip-card {
+    padding: 12px;
+  }
+
+  .contact-strip-heading {
+    font-size: 1.26rem;
   }
 }
 
@@ -1135,7 +1281,14 @@ section.interiors-page.arch-interiors-page {
 
   .interiors-showcase-media img,
   .interior-editorial-card .gallery-card-inner,
-  .faq-editorial-panel {
+  .faq-editorial-panel,
+  .contact-strip-card,
+  .contact-strip-icon-ring {
     transition: none !important;
+  }
+
+  .contact-strip-card:hover,
+  .contact-strip-card:active {
+    transform: none;
   }
 }
